@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="SistemaContable.Api/SistemaContable.Api.csproj" />
+  <Project Path="SistemaContable.Domain/SistemaContable.Domain.csproj" />
+  <Project Path="SistemaContable.Tests/SistemaContable.Tests.csproj" />
+</Solution>
