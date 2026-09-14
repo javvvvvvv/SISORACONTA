@@ -491,3 +491,4 @@ node_modules/
 appsettings.Development.json
 
 .env
+!.env.example
