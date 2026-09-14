@@ -10,8 +10,4 @@ Plataforma de alta velocidad transaccional para contabilidad continua, fiscaliza
 - `specs/04_reconciliation_3way.md`: Motor de conciliación algorítmica de tres vías (Bancos, Libros y CFDI) con puntuación ponderada y matching difuso.
 - `specs/05_reports_catalog.md`: Generador XML del Anexo 24 del SAT, navegación drill-down de 3 niveles y exportador limpio a Excel sin celdas combinadas.
 
-## Instrucciones para Construir con Google Antigravity
-1. Inicia Google Antigravity en tu entorno.
-2. Abre la carpeta raíz `sistema-contable` mediante **File -> Open Folder**.
-3. Abre el **Agent Pane** (`Ctrl + Shift + A`).
-4. Ejecuta los prompts maestros secuenciales en el orden indicado.
+
