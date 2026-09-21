@@ -35,6 +35,7 @@ public class AppDbContext : DbContext
     public DbSet<ComentarioContextual> Comentarios { get; set; }
     public DbSet<TareaColaborativa> TareasColaborativas { get; set; }
     public DbSet<MensajeChatInterno> MensajesChat { get; set; } = null!;
+    public DbSet<Notificacion> Notificaciones { get; set; } = null!;
     public DbSet<ReglaContabilizacion> ReglasContabilizacion { get; set; } = null!;
     public DbSet<TipoCambio> TiposCambio { get; set; } = null!;
     public DbSet<Cfdi> Cfdis { get; set; } = null!;
@@ -123,6 +124,18 @@ public class AppDbContext : DbContext
         {
             if (_tenantProvider != null)
                 entity.HasQueryFilter(d => d.EntidadRfc == this.CurrentTenantId);
+        });
+
+        modelBuilder.Entity<MensajeChatInterno>(entity =>
+        {
+            if (_tenantProvider != null)
+                entity.HasQueryFilter(m => m.EntidadRfc == this.CurrentTenantId);
+        });
+
+        modelBuilder.Entity<Notificacion>(entity =>
+        {
+            if (_tenantProvider != null)
+                entity.HasQueryFilter(n => n.EntidadRfc == this.CurrentTenantId);
         });
 
 

@@ -2,7 +2,8 @@
 
 import React, { useState } from 'react';
 import { useTenant } from './TenantContext';
-import { Search, Bell, User, Lock, Unlock, ChevronDown, Check } from 'lucide-react';
+import { NotificationBell } from './NotificationBell';
+import { Search, User, Lock, Unlock, ChevronDown, Check } from 'lucide-react';
 
 export const Header = () => {
   const { 
@@ -95,10 +96,7 @@ export const Header = () => {
           <kbd className="hidden lg:inline-block border bg-white rounded px-1.5 py-0.5 text-xs font-mono">⌘K</kbd>
         </button>
 
-        <button className="relative p-2 text-gray-500 hover:bg-gray-100 rounded-full transition">
-          <Bell size={20} />
-          <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-red-500 rounded-full border border-white"></span>
-        </button>
+        <NotificationBell />
 
         <div className="w-8 h-8 rounded-full bg-blue-100 border border-blue-200 flex items-center justify-center text-blue-700 font-bold overflow-hidden cursor-pointer">
           <User size={18} />

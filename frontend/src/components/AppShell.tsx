@@ -4,6 +4,7 @@ import React from 'react';
 import { usePathname } from 'next/navigation';
 import { Sidebar } from './Sidebar';
 import { Header } from './Header';
+import { ChatSidebar } from './ChatSidebar';
 
 export const AppShell = ({ children }: { children: React.ReactNode }) => {
   const pathname = usePathname();
@@ -18,10 +19,13 @@ export const AppShell = ({ children }: { children: React.ReactNode }) => {
       <Sidebar />
       <div className="flex flex-col flex-1 overflow-hidden">
         <Header />
-        <main className="flex-1 overflow-auto p-4 md:p-6 relative">
+        {/* Main content — add right padding to avoid content hiding behind chat sidebar */}
+        <main className="flex-1 overflow-auto p-4 md:p-6 relative" style={{ paddingRight: '56px' }}>
           {children}
         </main>
       </div>
+      {/* Global chat sidebar (Facebook 2012 style) — rendered outside main flow so it stays fixed */}
+      <ChatSidebar />
     </div>
   );
 };

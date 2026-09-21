@@ -29,8 +29,11 @@ public class TareaColaborativa
 public class MensajeChatInterno
 {
     public Guid Id { get; set; } = Guid.NewGuid();
+    public string EntidadRfc { get; set; } = string.Empty;
     public string Canal { get; set; } = "General";
     public string AutorId { get; set; } = string.Empty;
+    public string ReceptorId { get; set; } = string.Empty;
     public string Contenido { get; set; } = string.Empty;
     public DateTime FechaEnvio { get; set; } = DateTime.UtcNow;
+    public bool Leido { get; set; } = false;
 }

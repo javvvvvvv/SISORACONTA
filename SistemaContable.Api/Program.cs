@@ -705,6 +705,26 @@ app.MapPost("/api/fiscal/anexo24/validar-xsd", ([FromBody] SistemaContable.Api.S
     return Results.Ok(new { Errors = warnings });
 });
 
+// ENDPOINTS CHAT Y NOTIFICACIONES
+app.MapGet("/api/notificaciones", async ([FromServices] SistemaContable.Api.Data.AppDbContext db) =>
+{
+    return Results.Ok(db.Notificaciones.OrderByDescending(n => n.FechaCreacion).Take(10));
+});
+
+app.MapPost("/api/notificaciones/{id}/leer", async (Guid id, [FromServices] SistemaContable.Api.Data.AppDbContext db) =>
+{
+    var notif = await db.Notificaciones.FindAsync(id);
+    if (notif != null) { notif.Leida = true; await db.SaveChangesAsync(); }
+    return Results.Ok();
+});
+
+app.MapGet("/api/chat/{userId}", async (string userId, [FromServices] SistemaContable.Api.Data.AppDbContext db) =>
+{
+    var testUser = "TestUser";
+    var mensajes = db.MensajesChat.Where(m => (m.AutorId == userId && m.ReceptorId == testUser) || (m.AutorId == testUser && m.ReceptorId == userId)).OrderBy(m => m.FechaEnvio).Take(50);
+    return Results.Ok(mensajes);
+});
+
 // Run seeder
 using (var scope = app.Services.CreateScope())
 {
