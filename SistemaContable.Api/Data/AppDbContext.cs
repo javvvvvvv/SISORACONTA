@@ -40,6 +40,28 @@ public class AppDbContext : DbContext
     public DbSet<TipoCambio> TiposCambio { get; set; } = null!;
     public DbSet<Cfdi> Cfdis { get; set; } = null!;
     public DbSet<DiscrepanciaFiscal> DiscrepanciasFiscales { get; set; } = null!;
+    
+    // Nuevas entidades: Bancos
+    public DbSet<CuentaBancaria> CuentasBancarias { get; set; } = null!;
+    public DbSet<MovimientoBancario> MovimientosBancarios { get; set; } = null!;
+    public DbSet<ConciliacionBancaria> ConciliacionesBancarias { get; set; } = null!;
+    public DbSet<DividendoConciliacion> DividendosConciliacion { get; set; } = null!;
+    
+    // Nuevas entidades: Terceros (Proveedores, Clientes)
+    public DbSet<Proveedor> Proveedores { get; set; } = null!;
+    public DbSet<AuxiliarProveedor> AuxiliaresProveedor { get; set; } = null!;
+    public DbSet<Cliente> Clientes { get; set; } = null!;
+    public DbSet<AuxiliarCliente> AuxiliaresCliente { get; set; } = null!;
+    public DbSet<AgingCliente> AgingClientes { get; set; } = null!;
+    
+    // Nuevas entidades: Órdenes & Facturas
+    public DbSet<OrdenCompra> OrdenesCompra { get; set; } = null!;
+    public DbSet<OrdenCompraDetalle> OrdenesCompraDetalle { get; set; } = null!;
+    public DbSet<OrdenVenta> OrdenesVenta { get; set; } = null!;
+    public DbSet<OrdenVentaDetalle> OrdenesVentaDetalle { get; set; } = null!;
+    public DbSet<Factura> Facturas { get; set; } = null!;
+    public DbSet<FacturaDetalle> FacturasDetalle { get; set; } = null!;
+    public DbSet<PagoFactura> PagosFactura { get; set; } = null!;
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
@@ -136,6 +158,164 @@ public class AppDbContext : DbContext
         {
             if (_tenantProvider != null)
                 entity.HasQueryFilter(n => n.EntidadRfc == this.CurrentTenantId);
+        });
+
+        // ========== NUEVAS ENTIDADES: BANCOS ==========
+        modelBuilder.Entity<CuentaBancaria>(entity =>
+        {
+            entity.HasKey(e => e.Id);
+            entity.Property(e => e.Version).HasColumnName("xmin").HasColumnType("xid").IsRowVersion();
+            if (_tenantProvider != null)
+                entity.HasQueryFilter(c => c.EntidadRfc == this.CurrentTenantId);
+            entity.HasMany(c => c.Movimientos)
+                  .WithOne(m => m.CuentaBancaria)
+                  .HasForeignKey(m => m.CuentaBancariaId)
+                  .OnDelete(DeleteBehavior.Cascade);
+            entity.HasMany(c => c.Conciliaciones)
+                  .WithOne(con => con.CuentaBancaria)
+                  .HasForeignKey(con => con.CuentaBancariaId)
+                  .OnDelete(DeleteBehavior.Cascade);
+        });
+
+        modelBuilder.Entity<MovimientoBancario>(entity =>
+        {
+            entity.HasKey(e => e.Id);
+            if (_tenantProvider != null)
+                entity.HasQueryFilter(m => m.EntidadRfc == this.CurrentTenantId);
+            entity.HasOne(m => m.Poliza)
+                  .WithMany()
+                  .HasForeignKey(m => m.PolizaId)
+                  .OnDelete(DeleteBehavior.SetNull);
+        });
+
+        modelBuilder.Entity<ConciliacionBancaria>(entity =>
+        {
+            entity.HasKey(e => e.Id);
+            if (_tenantProvider != null)
+                entity.HasQueryFilter(c => c.EntidadRfc == this.CurrentTenantId);
+            entity.HasMany(c => c.Dividendos)
+                  .WithOne(d => d.ConciliacionBancaria)
+                  .HasForeignKey(d => d.ConciliacionBancariaId)
+                  .OnDelete(DeleteBehavior.Cascade);
+        });
+
+        modelBuilder.Entity<DividendoConciliacion>(entity =>
+        {
+            entity.HasKey(e => e.Id);
+            if (_tenantProvider != null)
+                entity.HasQueryFilter(d => d.EntidadRfc == this.CurrentTenantId);
+        });
+
+        // ========== NUEVAS ENTIDADES: TERCEROS ==========
+        modelBuilder.Entity<Proveedor>(entity =>
+        {
+            entity.HasKey(e => e.Id);
+            entity.Property(e => e.Version).HasColumnName("xmin").HasColumnType("xid").IsRowVersion();
+            if (_tenantProvider != null)
+                entity.HasQueryFilter(p => p.EntidadRfc == this.CurrentTenantId);
+            entity.HasIndex(p => p.RFC).IsUnique();
+            entity.HasMany(p => p.OrdenesCompra)
+                  .WithOne(oc => oc.Proveedor)
+                  .HasForeignKey(oc => oc.ProveedorId)
+                  .OnDelete(DeleteBehavior.Restrict);
+        });
+
+        modelBuilder.Entity<AuxiliarProveedor>(entity =>
+        {
+            entity.HasKey(e => e.Id);
+            if (_tenantProvider != null)
+                entity.HasQueryFilter(a => a.EntidadRfc == this.CurrentTenantId);
+        });
+
+        modelBuilder.Entity<Cliente>(entity =>
+        {
+            entity.HasKey(e => e.Id);
+            entity.Property(e => e.Version).HasColumnName("xmin").HasColumnType("xid").IsRowVersion();
+            if (_tenantProvider != null)
+                entity.HasQueryFilter(c => c.EntidadRfc == this.CurrentTenantId);
+            entity.HasIndex(c => c.RFC).IsUnique();
+            entity.HasMany(c => c.OrdenesVenta)
+                  .WithOne(ov => ov.Cliente)
+                  .HasForeignKey(ov => ov.ClienteId)
+                  .OnDelete(DeleteBehavior.Restrict);
+        });
+
+        modelBuilder.Entity<AuxiliarCliente>(entity =>
+        {
+            entity.HasKey(e => e.Id);
+            if (_tenantProvider != null)
+                entity.HasQueryFilter(a => a.EntidadRfc == this.CurrentTenantId);
+        });
+
+        modelBuilder.Entity<AgingCliente>(entity =>
+        {
+            entity.HasKey(e => e.Id);
+            if (_tenantProvider != null)
+                entity.HasQueryFilter(a => a.EntidadRfc == this.CurrentTenantId);
+        });
+
+        // ========== NUEVAS ENTIDADES: ÓRDENES & FACTURAS ==========
+        modelBuilder.Entity<OrdenCompra>(entity =>
+        {
+            entity.HasKey(e => e.Id);
+            entity.Property(e => e.Version).HasColumnName("xmin").HasColumnType("xid").IsRowVersion();
+            if (_tenantProvider != null)
+                entity.HasQueryFilter(oc => oc.EntidadRfc == this.CurrentTenantId);
+            entity.HasMany(oc => oc.Detalles)
+                  .WithOne(d => d.OrdenCompra)
+                  .HasForeignKey(d => d.OrdenCompraId)
+                  .OnDelete(DeleteBehavior.Cascade);
+        });
+
+        modelBuilder.Entity<OrdenCompraDetalle>(entity =>
+        {
+            entity.HasKey(e => e.Id);
+        });
+
+        modelBuilder.Entity<OrdenVenta>(entity =>
+        {
+            entity.HasKey(e => e.Id);
+            entity.Property(e => e.Version).HasColumnName("xmin").HasColumnType("xid").IsRowVersion();
+            if (_tenantProvider != null)
+                entity.HasQueryFilter(ov => ov.EntidadRfc == this.CurrentTenantId);
+            entity.HasMany(ov => ov.Detalles)
+                  .WithOne(d => d.OrdenVenta)
+                  .HasForeignKey(d => d.OrdenVentaId)
+                  .OnDelete(DeleteBehavior.Cascade);
+        });
+
+        modelBuilder.Entity<OrdenVentaDetalle>(entity =>
+        {
+            entity.HasKey(e => e.Id);
+        });
+
+        modelBuilder.Entity<Factura>(entity =>
+        {
+            entity.HasKey(e => e.Id);
+            entity.Property(e => e.Version).HasColumnName("xmin").HasColumnType("xid").IsRowVersion();
+            if (_tenantProvider != null)
+                entity.HasQueryFilter(f => f.EntidadRfc == this.CurrentTenantId);
+            entity.HasIndex(f => f.UuidCfdi).IsUnique();
+            entity.HasMany(f => f.Detalles)
+                  .WithOne(d => d.Factura)
+                  .HasForeignKey(d => d.FacturaId)
+                  .OnDelete(DeleteBehavior.Cascade);
+            entity.HasMany(f => f.Pagos)
+                  .WithOne(p => p.Factura)
+                  .HasForeignKey(p => p.FacturaId)
+                  .OnDelete(DeleteBehavior.Cascade);
+        });
+
+        modelBuilder.Entity<FacturaDetalle>(entity =>
+        {
+            entity.HasKey(e => e.Id);
+        });
+
+        modelBuilder.Entity<PagoFactura>(entity =>
+        {
+            entity.HasKey(e => e.Id);
+            if (_tenantProvider != null)
+                entity.HasQueryFilter(p => p.EntidadRfc == this.CurrentTenantId);
         });
 
 
