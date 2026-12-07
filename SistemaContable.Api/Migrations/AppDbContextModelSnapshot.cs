@@ -22,6 +22,80 @@ namespace SistemaContable.Api.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
+            modelBuilder.Entity("SistemaContable.Domain.Entities.AgingCliente", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("ClienteId")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("CreatedBy")
+                        .HasColumnType("text");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("EntidadRfc")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<DateTime>("FechaGeneracion")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("boolean");
+
+                    b.Property<decimal>("PctPorVencer")
+                        .HasColumnType("numeric");
+
+                    b.Property<decimal>("PctVencido")
+                        .HasColumnType("numeric");
+
+                    b.Property<decimal>("SaldoPorVencer0_30")
+                        .HasColumnType("numeric");
+
+                    b.Property<decimal>("SaldoPorVencer30_60")
+                        .HasColumnType("numeric");
+
+                    b.Property<decimal>("SaldoPorVencer60_90")
+                        .HasColumnType("numeric");
+
+                    b.Property<decimal>("SaldoTotal")
+                        .HasColumnType("numeric");
+
+                    b.Property<decimal>("SaldoVencido180")
+                        .HasColumnType("numeric");
+
+                    b.Property<decimal>("SaldoVencido30")
+                        .HasColumnType("numeric");
+
+                    b.Property<decimal>("SaldoVencido60")
+                        .HasColumnType("numeric");
+
+                    b.Property<decimal>("SaldoVencido90")
+                        .HasColumnType("numeric");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("UpdatedBy")
+                        .HasColumnType("text");
+
+                    b.Property<long>("Version")
+                        .HasColumnType("bigint");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ClienteId");
+
+                    b.ToTable("AgingClientes");
+                });
+
             modelBuilder.Entity("SistemaContable.Domain.Entities.Articulo", b =>
                 {
                     b.Property<Guid>("Id")
@@ -59,6 +133,148 @@ namespace SistemaContable.Api.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Articulos");
+                });
+
+            modelBuilder.Entity("SistemaContable.Domain.Entities.AuxiliarCliente", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<decimal>("BaseImponible")
+                        .HasColumnType("numeric");
+
+                    b.Property<Guid>("ClienteId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Concepto")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("CreatedBy")
+                        .HasColumnType("text");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("EntidadRfc")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<DateTime>("FechaOperacion")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<decimal>("IVA")
+                        .HasColumnType("numeric");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("boolean");
+
+                    b.Property<Guid>("PolizaId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("TipoOperacion")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<decimal>("TotalOperacion")
+                        .HasColumnType("numeric");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("UpdatedBy")
+                        .HasColumnType("text");
+
+                    b.Property<long>("Version")
+                        .HasColumnType("bigint");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ClienteId");
+
+                    b.HasIndex("PolizaId");
+
+                    b.ToTable("AuxiliaresCliente");
+                });
+
+            modelBuilder.Entity("SistemaContable.Domain.Entities.AuxiliarProveedor", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<decimal>("BaseImponible")
+                        .HasColumnType("numeric");
+
+                    b.Property<string>("Concepto")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("CreatedBy")
+                        .HasColumnType("text");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("EntidadRfc")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<DateTime>("FechaOperacion")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<decimal>("IEPS")
+                        .HasColumnType("numeric");
+
+                    b.Property<decimal>("IVA")
+                        .HasColumnType("numeric");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("boolean");
+
+                    b.Property<decimal>("OtrosImpuestos")
+                        .HasColumnType("numeric");
+
+                    b.Property<Guid>("PolizaId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("ProveedorId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("TipoOperacion")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("TipoTercero")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<decimal>("TotalOperacion")
+                        .HasColumnType("numeric");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("UpdatedBy")
+                        .HasColumnType("text");
+
+                    b.Property<long>("Version")
+                        .HasColumnType("bigint");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("PolizaId");
+
+                    b.HasIndex("ProveedorId");
+
+                    b.ToTable("AuxiliaresProveedor");
                 });
 
             modelBuilder.Entity("SistemaContable.Domain.Entities.CapaPeps", b =>
@@ -235,6 +451,161 @@ namespace SistemaContable.Api.Migrations
                     b.ToTable("Cfdis");
                 });
 
+            modelBuilder.Entity("SistemaContable.Domain.Entities.Cliente", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<bool>("Activo")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("Calle")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("CodigoPostal")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Colonia")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Correo")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("CreatedBy")
+                        .HasColumnType("text");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int>("DiasCredito")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("EntidadRfc")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Estado")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<DateTime?>("FechaActualizacion")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime>("FechaAlta")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime?>("FechaBaja")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime>("FechaCreacion")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("boolean");
+
+                    b.Property<decimal>("LimiteCredito")
+                        .HasColumnType("numeric");
+
+                    b.Property<string>("Moneda")
+                        .HasColumnType("text");
+
+                    b.Property<string>("Municipio")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("NombreBanco")
+                        .HasColumnType("text");
+
+                    b.Property<string>("NombreComercial")
+                        .HasColumnType("text");
+
+                    b.Property<string>("NumeroClabe")
+                        .HasColumnType("text");
+
+                    b.Property<string>("NumeroCuenta")
+                        .HasColumnType("text");
+
+                    b.Property<string>("NumeroExterior")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("NumeroInterior")
+                        .HasColumnType("text");
+
+                    b.Property<string>("Pais")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("PersonaContacto")
+                        .HasColumnType("text");
+
+                    b.Property<string>("PuestoContacto")
+                        .HasColumnType("text");
+
+                    b.Property<string>("RFC")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("RazonSocial")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("RegimenFiscal")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<decimal>("SaldoActual")
+                        .HasColumnType("numeric");
+
+                    b.Property<decimal>("SaldoVencer")
+                        .HasColumnType("numeric");
+
+                    b.Property<decimal>("SaldoVencido")
+                        .HasColumnType("numeric");
+
+                    b.Property<string>("Sitio")
+                        .HasColumnType("text");
+
+                    b.Property<string>("Telefono")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("TerminoPago")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("TipoCliente")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("UpdatedBy")
+                        .HasColumnType("text");
+
+                    b.Property<uint>("Version")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("xid")
+                        .HasColumnName("xmin");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("RFC")
+                        .IsUnique();
+
+                    b.ToTable("Clientes");
+                });
+
             modelBuilder.Entity("SistemaContable.Domain.Entities.ComentarioContextual", b =>
                 {
                     b.Property<Guid>("Id")
@@ -269,6 +640,212 @@ namespace SistemaContable.Api.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Comentarios");
+                });
+
+            modelBuilder.Entity("SistemaContable.Domain.Entities.ConciliacionBancaria", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<int>("ChequesEmitidosNoCompensados")
+                        .HasColumnType("integer");
+
+                    b.Property<bool>("Conciliada")
+                        .HasColumnType("boolean");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("CreatedBy")
+                        .HasColumnType("text");
+
+                    b.Property<Guid>("CuentaBancariaId")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int>("DepositosEnTransito")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("DiferenciasIdentificadas")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("EntidadRfc")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Estado")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<DateTime?>("FechaAprobacion")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime>("FechaConciliacion")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime>("FechaFin")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime>("FechaInicio")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("boolean");
+
+                    b.Property<decimal>("MontoChequesNoCompensados")
+                        .HasColumnType("numeric");
+
+                    b.Property<decimal>("MontoDepositosEnTransito")
+                        .HasColumnType("numeric");
+
+                    b.Property<decimal>("MontoDiferenciasIdentificadas")
+                        .HasColumnType("numeric");
+
+                    b.Property<string>("Observaciones")
+                        .HasColumnType("text");
+
+                    b.Property<decimal>("SaldoBanco")
+                        .HasColumnType("numeric");
+
+                    b.Property<decimal>("SaldoSistema")
+                        .HasColumnType("numeric");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("UpdatedBy")
+                        .HasColumnType("text");
+
+                    b.Property<string>("UsuarioConciliacion")
+                        .HasColumnType("text");
+
+                    b.Property<long>("Version")
+                        .HasColumnType("bigint");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CuentaBancariaId");
+
+                    b.ToTable("ConciliacionesBancarias");
+                });
+
+            modelBuilder.Entity("SistemaContable.Domain.Entities.CuentaBancaria", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<bool>("Activa")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("Calle")
+                        .HasColumnType("text");
+
+                    b.Property<string>("CodigoBanco")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("CodigoPostal")
+                        .HasColumnType("text");
+
+                    b.Property<string>("Colonia")
+                        .HasColumnType("text");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("CreatedBy")
+                        .HasColumnType("text");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int>("DiaConciliacion")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("EntidadRfc")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Estado")
+                        .HasColumnType("text");
+
+                    b.Property<DateTime>("FechaApertura")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime?>("FechaCierre")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime?>("FechaUltimaOperacion")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("Moneda")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Municipio")
+                        .HasColumnType("text");
+
+                    b.Property<string>("NombreBanco")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("NumeroClabe")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("NumeroCuenta")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("NumeroExterior")
+                        .HasColumnType("text");
+
+                    b.Property<string>("NumeroInterior")
+                        .HasColumnType("text");
+
+                    b.Property<string>("Pais")
+                        .HasColumnType("text");
+
+                    b.Property<string>("RFC")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<decimal>("SaldoActual")
+                        .HasColumnType("numeric");
+
+                    b.Property<decimal>("SaldoInicial")
+                        .HasColumnType("numeric");
+
+                    b.Property<string>("TipoCuenta")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Titular")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("UpdatedBy")
+                        .HasColumnType("text");
+
+                    b.Property<uint>("Version")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("xid")
+                        .HasColumnName("xmin");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("CuentasBancarias");
                 });
 
             modelBuilder.Entity("SistemaContable.Domain.Entities.DiscrepanciaFiscal", b =>
@@ -308,6 +885,73 @@ namespace SistemaContable.Api.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("DiscrepanciasFiscales");
+                });
+
+            modelBuilder.Entity("SistemaContable.Domain.Entities.DividendoConciliacion", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("ConciliacionBancariaId")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("CreatedBy")
+                        .HasColumnType("text");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Descripcion")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("EntidadRfc")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Estado")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<DateTime?>("FechaResolucion")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("boolean");
+
+                    b.Property<decimal>("Monto")
+                        .HasColumnType("numeric");
+
+                    b.Property<Guid>("MovimientoBancarioId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Resolucion")
+                        .HasColumnType("text");
+
+                    b.Property<string>("Tipo")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("UpdatedBy")
+                        .HasColumnType("text");
+
+                    b.Property<long>("Version")
+                        .HasColumnType("bigint");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ConciliacionBancariaId");
+
+                    b.HasIndex("MovimientoBancarioId");
+
+                    b.ToTable("DividendosConciliacion");
                 });
 
             modelBuilder.Entity("SistemaContable.Domain.Entities.DocumentoCliente", b =>
@@ -364,6 +1008,259 @@ namespace SistemaContable.Api.Migrations
                     b.ToTable("EfosListaNegra");
                 });
 
+            modelBuilder.Entity("SistemaContable.Domain.Entities.Factura", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<decimal>("BaseImponible")
+                        .HasColumnType("numeric");
+
+                    b.Property<Guid?>("ClienteId")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("CreatedBy")
+                        .HasColumnType("text");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<decimal>("DescuentoAutorizado")
+                        .HasColumnType("numeric");
+
+                    b.Property<int>("DiasCredito")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("EntidadRfc")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Estado")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<DateTime?>("FechaActualizacion")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime?>("FechaCancelacion")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime>("FechaCreacion")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime>("FechaEmision")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime>("FechaTimbrado")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime>("FechaVencimiento")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Folio")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("FormaPago")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<decimal>("IEPS")
+                        .HasColumnType("numeric");
+
+                    b.Property<decimal>("IVA")
+                        .HasColumnType("numeric");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("LugarExpedicion")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Moneda")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("MotivoCancel")
+                        .HasColumnType("text");
+
+                    b.Property<string>("NoCertificadoCfdi")
+                        .HasColumnType("text");
+
+                    b.Property<string>("Observaciones")
+                        .HasColumnType("text");
+
+                    b.Property<Guid?>("OrdenCompraId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid?>("OrdenVentaId")
+                        .HasColumnType("uuid");
+
+                    b.Property<decimal>("OtrosImpuestos")
+                        .HasColumnType("numeric");
+
+                    b.Property<decimal>("Pagado")
+                        .HasColumnType("numeric");
+
+                    b.Property<Guid?>("PolizaId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid?>("ProveedorId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("RegimenFiscal")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<decimal>("Retenciones")
+                        .HasColumnType("numeric");
+
+                    b.Property<string>("Serie")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<decimal>("Subtotal")
+                        .HasColumnType("numeric");
+
+                    b.Property<string>("Tipo")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<decimal>("TipoCambio")
+                        .HasColumnType("numeric");
+
+                    b.Property<decimal>("Total")
+                        .HasColumnType("numeric");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("UpdatedBy")
+                        .HasColumnType("text");
+
+                    b.Property<string>("UuidCfdi")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<uint>("Version")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("xid")
+                        .HasColumnName("xmin");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ClienteId");
+
+                    b.HasIndex("OrdenCompraId");
+
+                    b.HasIndex("OrdenVentaId");
+
+                    b.HasIndex("PolizaId");
+
+                    b.HasIndex("ProveedorId");
+
+                    b.HasIndex("UuidCfdi")
+                        .IsUnique();
+
+                    b.ToTable("Facturas");
+                });
+
+            modelBuilder.Entity("SistemaContable.Domain.Entities.FacturaDetalle", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<decimal>("Cantidad")
+                        .HasColumnType("numeric");
+
+                    b.Property<string>("ClaveProdServ")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("ClaveUnidad")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("CreatedBy")
+                        .HasColumnType("text");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Descripcion")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<decimal>("Descuento")
+                        .HasColumnType("numeric");
+
+                    b.Property<string>("EntidadRfc")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<Guid>("FacturaId")
+                        .HasColumnType("uuid");
+
+                    b.Property<decimal>("IEPS")
+                        .HasColumnType("numeric");
+
+                    b.Property<decimal>("IVA")
+                        .HasColumnType("numeric");
+
+                    b.Property<decimal>("Importe")
+                        .HasColumnType("numeric");
+
+                    b.Property<decimal>("ImporteNeto")
+                        .HasColumnType("numeric");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("boolean");
+
+                    b.Property<int>("NumeroLinea")
+                        .HasColumnType("integer");
+
+                    b.Property<decimal>("PorcentajeDescuento")
+                        .HasColumnType("numeric");
+
+                    b.Property<decimal>("PorcentajeIEPS")
+                        .HasColumnType("numeric");
+
+                    b.Property<decimal>("PorcentajeIVA")
+                        .HasColumnType("numeric");
+
+                    b.Property<decimal>("PrecioUnitario")
+                        .HasColumnType("numeric");
+
+                    b.Property<string>("Unidad")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("UpdatedBy")
+                        .HasColumnType("text");
+
+                    b.Property<long>("Version")
+                        .HasColumnType("bigint");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("FacturaId");
+
+                    b.ToTable("FacturasDetalle");
+                });
+
             modelBuilder.Entity("SistemaContable.Domain.Entities.MensajeChatInterno", b =>
                 {
                     b.Property<Guid>("Id")
@@ -399,6 +1296,116 @@ namespace SistemaContable.Api.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("MensajesChat");
+                });
+
+            modelBuilder.Entity("SistemaContable.Domain.Entities.MovimientoBancario", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("ClabeTercero")
+                        .HasColumnType("text");
+
+                    b.Property<decimal>("Comisiones")
+                        .HasColumnType("numeric");
+
+                    b.Property<bool>("Conciliado")
+                        .HasColumnType("boolean");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("CreatedBy")
+                        .HasColumnType("text");
+
+                    b.Property<Guid>("CuentaBancariaId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("CuentaTercero")
+                        .HasColumnType("text");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Descripcion")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("EntidadRfc")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<DateTime?>("FechaActualizacion")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime?>("FechaConciliacion")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime>("FechaCreacion")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime>("FechaMovimiento")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime>("FechaValor")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<decimal>("ImpuestosRetenidos")
+                        .HasColumnType("numeric");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("Moneda")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<decimal>("Monto")
+                        .HasColumnType("numeric");
+
+                    b.Property<string>("NombreTercero")
+                        .HasColumnType("text");
+
+                    b.Property<string>("ObservacionesConciliacion")
+                        .HasColumnType("text");
+
+                    b.Property<Guid?>("PolizaId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Referencia")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("RfcTercero")
+                        .HasColumnType("text");
+
+                    b.Property<decimal>("SaldoActual")
+                        .HasColumnType("numeric");
+
+                    b.Property<decimal>("SaldoAnterior")
+                        .HasColumnType("numeric");
+
+                    b.Property<string>("Tipo")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("UpdatedBy")
+                        .HasColumnType("text");
+
+                    b.Property<long>("Version")
+                        .HasColumnType("bigint");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CuentaBancariaId");
+
+                    b.HasIndex("PolizaId");
+
+                    b.ToTable("MovimientosBancarios");
                 });
 
             modelBuilder.Entity("SistemaContable.Domain.Entities.MovimientoKardex", b =>
@@ -476,6 +1483,471 @@ namespace SistemaContable.Api.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Notificaciones");
+                });
+
+            modelBuilder.Entity("SistemaContable.Domain.Entities.OrdenCompra", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<decimal>("BaseImponible")
+                        .HasColumnType("numeric");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("CreatedBy")
+                        .HasColumnType("text");
+
+                    b.Property<Guid>("CuentaGastoId")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<decimal>("DescuentoAutorizado")
+                        .HasColumnType("numeric");
+
+                    b.Property<int>("DiasCredito")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("EntidadRfc")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Estado")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<decimal>("Facturado")
+                        .HasColumnType("numeric");
+
+                    b.Property<DateTime?>("FechaActualizacion")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime?>("FechaCancelacion")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime>("FechaCreacion")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime>("FechaEmision")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime>("FechaEntregaEsperada")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime?>("FechaEntregaReal")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Folio")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("FormaPago")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<decimal>("IEPS")
+                        .HasColumnType("numeric");
+
+                    b.Property<decimal>("IVA")
+                        .HasColumnType("numeric");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("Moneda")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Observaciones")
+                        .HasColumnType("text");
+
+                    b.Property<decimal>("OtrosImpuestos")
+                        .HasColumnType("numeric");
+
+                    b.Property<decimal>("Pagado")
+                        .HasColumnType("numeric");
+
+                    b.Property<Guid>("ProveedorId")
+                        .HasColumnType("uuid");
+
+                    b.Property<decimal>("Recibido")
+                        .HasColumnType("numeric");
+
+                    b.Property<decimal>("Subtotal")
+                        .HasColumnType("numeric");
+
+                    b.Property<decimal>("TipoCambio")
+                        .HasColumnType("numeric");
+
+                    b.Property<decimal>("Total")
+                        .HasColumnType("numeric");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("UpdatedBy")
+                        .HasColumnType("text");
+
+                    b.Property<uint>("Version")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("xid")
+                        .HasColumnName("xmin");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CuentaGastoId");
+
+                    b.HasIndex("ProveedorId");
+
+                    b.ToTable("OrdenesCompra");
+                });
+
+            modelBuilder.Entity("SistemaContable.Domain.Entities.OrdenCompraDetalle", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<decimal>("Cantidad")
+                        .HasColumnType("numeric");
+
+                    b.Property<decimal>("CantidadRecibida")
+                        .HasColumnType("numeric");
+
+                    b.Property<string>("CodigoProducto")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("CreatedBy")
+                        .HasColumnType("text");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Descripcion")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<decimal>("Descuento")
+                        .HasColumnType("numeric");
+
+                    b.Property<string>("EntidadRfc")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<decimal>("Importe")
+                        .HasColumnType("numeric");
+
+                    b.Property<decimal>("ImporteNeto")
+                        .HasColumnType("numeric");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("boolean");
+
+                    b.Property<int>("NumeroLinea")
+                        .HasColumnType("integer");
+
+                    b.Property<Guid>("OrdenCompraId")
+                        .HasColumnType("uuid");
+
+                    b.Property<decimal>("PorcentajeDescuento")
+                        .HasColumnType("numeric");
+
+                    b.Property<decimal>("PrecioUnitario")
+                        .HasColumnType("numeric");
+
+                    b.Property<string>("Unidad")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("UpdatedBy")
+                        .HasColumnType("text");
+
+                    b.Property<long>("Version")
+                        .HasColumnType("bigint");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("OrdenCompraId");
+
+                    b.ToTable("OrdenesCompraDetalle");
+                });
+
+            modelBuilder.Entity("SistemaContable.Domain.Entities.OrdenVenta", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<decimal>("BaseImponible")
+                        .HasColumnType("numeric");
+
+                    b.Property<Guid>("ClienteId")
+                        .HasColumnType("uuid");
+
+                    b.Property<decimal>("Cobrado")
+                        .HasColumnType("numeric");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("CreatedBy")
+                        .HasColumnType("text");
+
+                    b.Property<Guid>("CuentaIngresoId")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<decimal>("DescuentoAutorizado")
+                        .HasColumnType("numeric");
+
+                    b.Property<decimal>("Despachado")
+                        .HasColumnType("numeric");
+
+                    b.Property<int>("DiasCredito")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("EntidadRfc")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Estado")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<decimal>("Facturado")
+                        .HasColumnType("numeric");
+
+                    b.Property<DateTime?>("FechaActualizacion")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime?>("FechaCancelacion")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime>("FechaCreacion")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime>("FechaEmision")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime>("FechaEntregaEsperada")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime?>("FechaEntregaReal")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Folio")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("FormaPago")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<decimal>("IVA")
+                        .HasColumnType("numeric");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("Moneda")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Observaciones")
+                        .HasColumnType("text");
+
+                    b.Property<decimal>("OtrosImpuestos")
+                        .HasColumnType("numeric");
+
+                    b.Property<decimal>("Subtotal")
+                        .HasColumnType("numeric");
+
+                    b.Property<decimal>("TipoCambio")
+                        .HasColumnType("numeric");
+
+                    b.Property<decimal>("Total")
+                        .HasColumnType("numeric");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("UpdatedBy")
+                        .HasColumnType("text");
+
+                    b.Property<uint>("Version")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("xid")
+                        .HasColumnName("xmin");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ClienteId");
+
+                    b.HasIndex("CuentaIngresoId");
+
+                    b.ToTable("OrdenesVenta");
+                });
+
+            modelBuilder.Entity("SistemaContable.Domain.Entities.OrdenVentaDetalle", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<decimal>("Cantidad")
+                        .HasColumnType("numeric");
+
+                    b.Property<decimal>("CantidadDespachada")
+                        .HasColumnType("numeric");
+
+                    b.Property<string>("CodigoProducto")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("CreatedBy")
+                        .HasColumnType("text");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Descripcion")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<decimal>("Descuento")
+                        .HasColumnType("numeric");
+
+                    b.Property<string>("EntidadRfc")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<decimal>("Importe")
+                        .HasColumnType("numeric");
+
+                    b.Property<decimal>("ImporteNeto")
+                        .HasColumnType("numeric");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("boolean");
+
+                    b.Property<int>("NumeroLinea")
+                        .HasColumnType("integer");
+
+                    b.Property<Guid>("OrdenVentaId")
+                        .HasColumnType("uuid");
+
+                    b.Property<decimal>("PorcentajeDescuento")
+                        .HasColumnType("numeric");
+
+                    b.Property<decimal>("PrecioUnitario")
+                        .HasColumnType("numeric");
+
+                    b.Property<string>("Unidad")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("UpdatedBy")
+                        .HasColumnType("text");
+
+                    b.Property<long>("Version")
+                        .HasColumnType("bigint");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("OrdenVentaId");
+
+                    b.ToTable("OrdenesVentaDetalle");
+                });
+
+            modelBuilder.Entity("SistemaContable.Domain.Entities.PagoFactura", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("CreatedBy")
+                        .HasColumnType("text");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("EntidadRfc")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<Guid>("FacturaId")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime>("FechaCreacion")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime>("FechaPago")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("FormaPago")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("boolean");
+
+                    b.Property<decimal>("Monto")
+                        .HasColumnType("numeric");
+
+                    b.Property<string>("Observaciones")
+                        .HasColumnType("text");
+
+                    b.Property<Guid?>("PolizaId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Referencia")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Tipo")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("UpdatedBy")
+                        .HasColumnType("text");
+
+                    b.Property<long>("Version")
+                        .HasColumnType("bigint");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("FacturaId");
+
+                    b.HasIndex("PolizaId");
+
+                    b.ToTable("PagosFactura");
                 });
 
             modelBuilder.Entity("SistemaContable.Domain.Entities.Poliza", b =>
@@ -614,6 +2086,158 @@ namespace SistemaContable.Api.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("PresupuestosCuentas");
+                });
+
+            modelBuilder.Entity("SistemaContable.Domain.Entities.Proveedor", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<bool>("Activo")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("Calle")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("CodigoPostal")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Colonia")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Correo")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("CreatedBy")
+                        .HasColumnType("text");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int>("DiasCredito")
+                        .HasColumnType("integer");
+
+                    b.Property<bool>("EnEFOS")
+                        .HasColumnType("boolean");
+
+                    b.Property<bool>("EnListaNegra")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("EntidadRfc")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Estado")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<DateTime?>("FechaActualizacion")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime>("FechaAlta")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime?>("FechaBaja")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime>("FechaCreacion")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime?>("FechaVerificacionSAT")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("boolean");
+
+                    b.Property<decimal>("LimiteCredito")
+                        .HasColumnType("numeric");
+
+                    b.Property<string>("Moneda")
+                        .HasColumnType("text");
+
+                    b.Property<string>("Municipio")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("NombreBanco")
+                        .HasColumnType("text");
+
+                    b.Property<string>("NombreComercial")
+                        .HasColumnType("text");
+
+                    b.Property<string>("NumeroClabe")
+                        .HasColumnType("text");
+
+                    b.Property<string>("NumeroCuenta")
+                        .HasColumnType("text");
+
+                    b.Property<string>("NumeroExterior")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("NumeroInterior")
+                        .HasColumnType("text");
+
+                    b.Property<string>("Pais")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("PersonaContacto")
+                        .HasColumnType("text");
+
+                    b.Property<string>("PuestoContacto")
+                        .HasColumnType("text");
+
+                    b.Property<string>("RFC")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("RazonSocial")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("RegimenFiscal")
+                        .HasColumnType("text");
+
+                    b.Property<decimal>("SaldoActual")
+                        .HasColumnType("numeric");
+
+                    b.Property<decimal>("SaldoVencido")
+                        .HasColumnType("numeric");
+
+                    b.Property<string>("Sitio")
+                        .HasColumnType("text");
+
+                    b.Property<string>("Telefono")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("UpdatedBy")
+                        .HasColumnType("text");
+
+                    b.Property<uint>("Version")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("xid")
+                        .HasColumnName("xmin");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("RFC")
+                        .IsUnique();
+
+                    b.ToTable("Proveedores");
                 });
 
             modelBuilder.Entity("SistemaContable.Domain.Entities.ReglaContabilizacion", b =>
@@ -802,6 +2426,55 @@ namespace SistemaContable.Api.Migrations
                     b.ToTable("TiposCambio");
                 });
 
+            modelBuilder.Entity("SistemaContable.Domain.Entities.AgingCliente", b =>
+                {
+                    b.HasOne("SistemaContable.Domain.Entities.Cliente", "Cliente")
+                        .WithMany("Agings")
+                        .HasForeignKey("ClienteId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Cliente");
+                });
+
+            modelBuilder.Entity("SistemaContable.Domain.Entities.AuxiliarCliente", b =>
+                {
+                    b.HasOne("SistemaContable.Domain.Entities.Cliente", "Cliente")
+                        .WithMany("Auxiliares")
+                        .HasForeignKey("ClienteId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("SistemaContable.Domain.Entities.Poliza", "Poliza")
+                        .WithMany()
+                        .HasForeignKey("PolizaId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Cliente");
+
+                    b.Navigation("Poliza");
+                });
+
+            modelBuilder.Entity("SistemaContable.Domain.Entities.AuxiliarProveedor", b =>
+                {
+                    b.HasOne("SistemaContable.Domain.Entities.Poliza", "Poliza")
+                        .WithMany()
+                        .HasForeignKey("PolizaId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("SistemaContable.Domain.Entities.Proveedor", "Proveedor")
+                        .WithMany("Auxiliares")
+                        .HasForeignKey("ProveedorId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Poliza");
+
+                    b.Navigation("Proveedor");
+                });
+
             modelBuilder.Entity("SistemaContable.Domain.Entities.CatCuenta", b =>
                 {
                     b.HasOne("SistemaContable.Domain.Entities.CatCuenta", "CuentaPadre")
@@ -810,6 +2483,175 @@ namespace SistemaContable.Api.Migrations
                         .OnDelete(DeleteBehavior.Restrict);
 
                     b.Navigation("CuentaPadre");
+                });
+
+            modelBuilder.Entity("SistemaContable.Domain.Entities.ConciliacionBancaria", b =>
+                {
+                    b.HasOne("SistemaContable.Domain.Entities.CuentaBancaria", "CuentaBancaria")
+                        .WithMany("Conciliaciones")
+                        .HasForeignKey("CuentaBancariaId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("CuentaBancaria");
+                });
+
+            modelBuilder.Entity("SistemaContable.Domain.Entities.DividendoConciliacion", b =>
+                {
+                    b.HasOne("SistemaContable.Domain.Entities.ConciliacionBancaria", "ConciliacionBancaria")
+                        .WithMany("Dividendos")
+                        .HasForeignKey("ConciliacionBancariaId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("SistemaContable.Domain.Entities.MovimientoBancario", "MovimientoBancario")
+                        .WithMany()
+                        .HasForeignKey("MovimientoBancarioId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("ConciliacionBancaria");
+
+                    b.Navigation("MovimientoBancario");
+                });
+
+            modelBuilder.Entity("SistemaContable.Domain.Entities.Factura", b =>
+                {
+                    b.HasOne("SistemaContable.Domain.Entities.Cliente", "Cliente")
+                        .WithMany("Facturas")
+                        .HasForeignKey("ClienteId");
+
+                    b.HasOne("SistemaContable.Domain.Entities.OrdenCompra", "OrdenCompra")
+                        .WithMany("Facturas")
+                        .HasForeignKey("OrdenCompraId");
+
+                    b.HasOne("SistemaContable.Domain.Entities.OrdenVenta", "OrdenVenta")
+                        .WithMany("Facturas")
+                        .HasForeignKey("OrdenVentaId");
+
+                    b.HasOne("SistemaContable.Domain.Entities.Poliza", "Poliza")
+                        .WithMany()
+                        .HasForeignKey("PolizaId");
+
+                    b.HasOne("SistemaContable.Domain.Entities.Proveedor", "Proveedor")
+                        .WithMany("Facturas")
+                        .HasForeignKey("ProveedorId");
+
+                    b.Navigation("Cliente");
+
+                    b.Navigation("OrdenCompra");
+
+                    b.Navigation("OrdenVenta");
+
+                    b.Navigation("Poliza");
+
+                    b.Navigation("Proveedor");
+                });
+
+            modelBuilder.Entity("SistemaContable.Domain.Entities.FacturaDetalle", b =>
+                {
+                    b.HasOne("SistemaContable.Domain.Entities.Factura", "Factura")
+                        .WithMany("Detalles")
+                        .HasForeignKey("FacturaId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Factura");
+                });
+
+            modelBuilder.Entity("SistemaContable.Domain.Entities.MovimientoBancario", b =>
+                {
+                    b.HasOne("SistemaContable.Domain.Entities.CuentaBancaria", "CuentaBancaria")
+                        .WithMany("Movimientos")
+                        .HasForeignKey("CuentaBancariaId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("SistemaContable.Domain.Entities.Poliza", "Poliza")
+                        .WithMany()
+                        .HasForeignKey("PolizaId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.Navigation("CuentaBancaria");
+
+                    b.Navigation("Poliza");
+                });
+
+            modelBuilder.Entity("SistemaContable.Domain.Entities.OrdenCompra", b =>
+                {
+                    b.HasOne("SistemaContable.Domain.Entities.CatCuenta", "CuentaGasto")
+                        .WithMany()
+                        .HasForeignKey("CuentaGastoId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("SistemaContable.Domain.Entities.Proveedor", "Proveedor")
+                        .WithMany("OrdenesCompra")
+                        .HasForeignKey("ProveedorId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("CuentaGasto");
+
+                    b.Navigation("Proveedor");
+                });
+
+            modelBuilder.Entity("SistemaContable.Domain.Entities.OrdenCompraDetalle", b =>
+                {
+                    b.HasOne("SistemaContable.Domain.Entities.OrdenCompra", "OrdenCompra")
+                        .WithMany("Detalles")
+                        .HasForeignKey("OrdenCompraId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("OrdenCompra");
+                });
+
+            modelBuilder.Entity("SistemaContable.Domain.Entities.OrdenVenta", b =>
+                {
+                    b.HasOne("SistemaContable.Domain.Entities.Cliente", "Cliente")
+                        .WithMany("OrdenesVenta")
+                        .HasForeignKey("ClienteId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("SistemaContable.Domain.Entities.CatCuenta", "CuentaIngreso")
+                        .WithMany()
+                        .HasForeignKey("CuentaIngresoId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Cliente");
+
+                    b.Navigation("CuentaIngreso");
+                });
+
+            modelBuilder.Entity("SistemaContable.Domain.Entities.OrdenVentaDetalle", b =>
+                {
+                    b.HasOne("SistemaContable.Domain.Entities.OrdenVenta", "OrdenVenta")
+                        .WithMany("Detalles")
+                        .HasForeignKey("OrdenVentaId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("OrdenVenta");
+                });
+
+            modelBuilder.Entity("SistemaContable.Domain.Entities.PagoFactura", b =>
+                {
+                    b.HasOne("SistemaContable.Domain.Entities.Factura", "Factura")
+                        .WithMany("Pagos")
+                        .HasForeignKey("FacturaId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("SistemaContable.Domain.Entities.Poliza", "Poliza")
+                        .WithMany()
+                        .HasForeignKey("PolizaId");
+
+                    b.Navigation("Factura");
+
+                    b.Navigation("Poliza");
                 });
 
             modelBuilder.Entity("SistemaContable.Domain.Entities.PolizaDetalle", b =>
@@ -838,9 +2680,62 @@ namespace SistemaContable.Api.Migrations
                     b.Navigation("Subcuentas");
                 });
 
+            modelBuilder.Entity("SistemaContable.Domain.Entities.Cliente", b =>
+                {
+                    b.Navigation("Agings");
+
+                    b.Navigation("Auxiliares");
+
+                    b.Navigation("Facturas");
+
+                    b.Navigation("OrdenesVenta");
+                });
+
+            modelBuilder.Entity("SistemaContable.Domain.Entities.ConciliacionBancaria", b =>
+                {
+                    b.Navigation("Dividendos");
+                });
+
+            modelBuilder.Entity("SistemaContable.Domain.Entities.CuentaBancaria", b =>
+                {
+                    b.Navigation("Conciliaciones");
+
+                    b.Navigation("Movimientos");
+                });
+
+            modelBuilder.Entity("SistemaContable.Domain.Entities.Factura", b =>
+                {
+                    b.Navigation("Detalles");
+
+                    b.Navigation("Pagos");
+                });
+
+            modelBuilder.Entity("SistemaContable.Domain.Entities.OrdenCompra", b =>
+                {
+                    b.Navigation("Detalles");
+
+                    b.Navigation("Facturas");
+                });
+
+            modelBuilder.Entity("SistemaContable.Domain.Entities.OrdenVenta", b =>
+                {
+                    b.Navigation("Detalles");
+
+                    b.Navigation("Facturas");
+                });
+
             modelBuilder.Entity("SistemaContable.Domain.Entities.Poliza", b =>
                 {
                     b.Navigation("Detalles");
+                });
+
+            modelBuilder.Entity("SistemaContable.Domain.Entities.Proveedor", b =>
+                {
+                    b.Navigation("Auxiliares");
+
+                    b.Navigation("Facturas");
+
+                    b.Navigation("OrdenesCompra");
                 });
 #pragma warning restore 612, 618
         }
